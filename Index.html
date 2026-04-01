@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiraeth House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@100;200;300;400;500;700;800;900&family=Satoshi:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:        #090d08;
+  --bg2:       #0d1409;
+  --bg3:       #111a0d;
+  --surface:   rgba(255,255,255,0.04);
+  --surface-2: rgba(255,255,255,0.07);
+  --border:    rgba(255,255,255,0.07);
+  --border-2:  rgba(255,255,255,0.13);
+  --text-1:    #ede5c8;
+  --text-2:    #9aaa90;
+  --text-3:    #5a7a50;
+  --teal:      #00C2A0;
+  --teal-dim:  rgba(0,194,160,0.08);
+  --teal-border: rgba(0,194,160,0.22);
+  --blue:      #0077B6;
+  --green:     #4a7a3f;
+  --green2:    #2d5225;
+
+  --font:      'Satoshi', system-ui, sans-serif;
+  --font-display: 'Cabinet Grotesk', sans-serif;
+  --font-serif:   'EB Garamond', Georgia, serif;
+  --mono:      'Geist Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+/* ── Grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 28px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(9,13,8,0.92) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-1);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text-1); }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated mesh blobs */
+.mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: blobFloat 12s ease-in-out infinite;
+}
+
+.mesh-blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(74,122,63,0.18) 0%, transparent 70%);
+  top: -100px; left: -100px;
+}
+.mesh-blob-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,194,160,0.07) 0%, transparent 70%);
+  bottom: -50px; right: 200px;
+  animation-delay: -4s;
+}
+.mesh-blob-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(45,82,37,0.15) 0%, transparent 70%);
+  top: 40%; left: 30%;
+  animation-delay: -8s;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.05); }
+  66%  { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+/* Hero left */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 80px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-wordmark {
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+}
+
+.hero-h {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(64px, 8vw, 108px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  display: block;
+}
+
+.hero-h em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--text-2);
+  letter-spacing: 0;
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(10px, 1.1vw, 13px);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 16px;
+}
+
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2vw, 24px);
+  font-style: italic;
+  color: var(--text-2);
+  line-height: 1.65;
+  max-width: 380px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.55s forwards;
+}
+
+.hero-tagline strong {
+  color: var(--text-1);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.scroll-indicator {
+  margin-top: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+}
+
+.scroll-line {
+  width: 48px; height: 1px;
+  background: var(--text-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--teal);
+  animation: scanline 2.5s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0%   { left: -100%; }
+  50%  { left: 100%; }
+  100% { left: 100%; }
+}
+
+.scroll-text {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Hero right */
+.hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 120px 48px 80px 80px;
+  z-index: 2;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border-2), transparent);
+}
+
+.hero-status-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.status-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateX(30px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.status-card:hover {
+  border-color: var(--border-2);
+  background: var(--surface-2);
+}
+
+.status-card:nth-child(1) { animation: fadeRight 0.8s cubic-bezier(0.16,1,0.3,1) 0.6s forwards; }
+.status-card:nth-child(2) { animation: fadeRight 0.8s cubic-bezier(0.16,1,0.3,1) 0.75s forwards; }
+.status-card:nth-child(3) { animation: fadeRight 0.8s cubic-bezier(0.16,1,0.3,1) 0.9s forwards; }
+
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+.status-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 7px;
+}
+
+.status-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.status-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+@keyframes fadeUp    { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeRight { to { opacity: 1; transform: translateX(0); } }
+
+/* ── Dividers ── */
+.h-rule {
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent 48px,
+    var(--border) 48px,
+    var(--border) calc(100% - 48px),
+    transparent calc(100% - 48px));
+}
+
+/* ── Section: What we build ── */
+.section-intro-wrap {
+  padding: 160px 48px;
+  display: grid;
+  grid-template-columns: 20vw 1fr;
+  gap: 80px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding-top: 10px;
+  position: sticky;
+  top: 100px;
+}
+
+.section-intro-text {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 46px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.section-intro-text em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--teal);
+}
+
+/* ── Products ── */
+.product-section {
+  padding: 120px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.product-grid.reverse {
+  grid-template-columns: 1fr 2fr;
+}
+
+.product-grid.reverse .product-main { order: 2; }
+.product-grid.reverse .product-aside { order: 1; }
+
+.product-eyebrow {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 20px;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(56px, 7vw, 96px);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--text-1);
+  margin-bottom: 28px;
+}
+
+.product-name .li { color: var(--teal); }
+
+.product-desc {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-style: italic;
+  color: var(--text-2);
+  line-height: 1.65;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+/* Feature list — divider style, no cards */
+.feature-list { border-top: 1px solid var(--border); }
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.2s;
+}
+
+.feature-item:hover { padding-left: 6px; }
+
+.feature-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-3);
+  padding-top: 2px;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.feature-text {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.65;
+  transition: color 0.2s;
+}
+
+.feature-item:hover .feature-text { color: var(--text-1); }
+
+/* CTA */
+.capture-wrap {
+  display: flex;
+  max-width: 380px;
+  margin-top: 40px;
+}
+
+.capture-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: none;
+  padding: 13px 18px;
+  font-family: var(--font);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+  outline: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  transition: border-color 0.2s;
+}
+
+.capture-input::placeholder { color: var(--text-3); }
+.capture-input:focus { border-color: var(--teal-border); }
+
+.capture-btn {
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  padding: 13px 22px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #090d08;
+  cursor: pointer;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  transition: background 0.15s;
+}
+
+.capture-btn:hover  { background: #00d4ae; }
+.capture-btn:active { transform: scale(0.98); }
+
+.coming-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 100px;
+}
+
+.coming-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+/* Product aside — stat blocks */
+.product-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-block {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.2s;
+}
+
+.stat-block:hover { border-color: var(--border-2); }
+
+.stat-teal-line {
+  width: 28px; height: 2px;
+  background: var(--teal);
+  margin-bottom: 16px;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-1);
+  margin-bottom: 10px;
+}
+
+.stat-num span { color: var(--teal); }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ── Philosophy ── */
+.philosophy {
+  padding: 160px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+}
+
+.philosophy-eyebrow {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 28px;
+}
+
+.philosophy-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 5vw, 68px);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--text-1);
+  margin-bottom: 48px;
+}
+
+.philosophy-display em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.philosophy-body {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.7vw, 21px);
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.philosophy-body strong { color: var(--text-1); font-weight: 400; }
+
+/* Stream SVG visual */
+.philosophy-visual {
+  position: relative;
+  height: 480px;
+}
+
+.stream-svg { width: 100%; height: 100%; }
+
+@keyframes streamFlow1 {
+  0%   { stroke-dashoffset: 600; opacity: 0.1; }
+  40%  { opacity: 0.7; }
+  80%  { opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0.1; }
+}
+
+@keyframes streamFlow2 {
+  0%   { stroke-dashoffset: 600; opacity: 0.05; }
+  40%  { opacity: 0.35; }
+  80%  { opacity: 0.35; }
+  100% { stroke-dashoffset: 0; opacity: 0.05; }
+}
+
+.s1 { stroke-dasharray: 600; stroke-dashoffset: 600; animation: streamFlow1 8s ease-in-out infinite; }
+.s2 { stroke-dasharray: 600; stroke-dashoffset: 600; animation: streamFlow2 8s ease-in-out infinite 1.5s; }
+.s3 { stroke-dasharray: 600; stroke-dashoffset: 600; animation: streamFlow1 8s ease-in-out infinite 3s; }
+.s4 { stroke-dasharray: 600; stroke-dashoffset: 600; animation: streamFlow2 8s ease-in-out infinite 4.5s; }
+
+/* ── Footer ── */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-mark {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-3);
+}
+
+.footer-meta {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 100px; }
+  .hero-left { padding: 48px 24px; }
+  .hero-right { padding: 0 24px 64px; }
+  .hero-right::before { display: none; }
+  .hero-status-stack { max-width: 100%; }
+
+  .section-intro-wrap { grid-template-columns: 1fr; padding: 80px 24px; gap: 24px; }
+  .section-eyebrow { position: static; }
+
+  .product-section { padding: 80px 24px; }
+  .product-grid,
+  .product-grid.reverse { grid-template-columns: 1fr; gap: 48px; }
+  .product-grid.reverse .product-main { order: 1; }
+  .product-grid.reverse .product-aside { order: 2; }
+
+  .philosophy { grid-template-columns: 1fr; padding: 80px 24px; gap: 64px; }
+  .philosophy-visual { height: 260px; }
+
+  footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">Hiraeth House</a>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#philosophy">Philosophy</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="mesh">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-wordmark">
+      <span class="hero-h">Hiraeth<br><em>House</em></span>
+      <div class="hero-sub">Signal intelligence studio</div>
+    </div>
+    <p class="hero-tagline">
+      <strong>See what's moving.</strong><br>
+      Tools for the people who shape how ideas travel through the world.
+    </p>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll to explore</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-status-stack">
+      <div class="status-card">
+        <div class="status-label"><span class="status-dot"></span>Live signal</div>
+        <div class="status-title">EU AI regulation framework advances</div>
+        <div class="status-meta">Reuters · 12 min ago · 3 analysts matched</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label"><span class="status-dot"></span>Pitch window open</div>
+        <div class="status-title">Zero trust adoption accelerates in finance</div>
+        <div class="status-meta">WSJ · 34 min ago · 2 analysts matched</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label"><span class="status-dot"></span>Trending</div>
+        <div class="status-title">CIO priorities shift toward AI governance</div>
+        <div class="status-meta">CIO.com · 1h ago · 5 analysts matched</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="h-rule"></div>
+
+<!-- What we build -->
+<div class="section-intro-wrap" id="products">
+  <div class="section-eyebrow reveal">What we build</div>
+  <p class="section-intro-text reveal reveal-d1">
+    Tools for the people who shape how <em>ideas move</em> through the world.
+    Intelligence for communicators, analysts, and the teams behind them.
+  </p>
+</div>
+
+<div class="h-rule"></div>
+
+<!-- Sorsli -->
+<section class="product-section">
+  <div class="product-grid">
+    <div class="product-main">
+      <div class="product-eyebrow reveal">Product 01</div>
+      <div class="product-name reveal reveal-d1">Sors<span class="li">li</span></div>
+      <p class="product-desc reveal reveal-d2">Expert sourcing and news intelligence for journalists and communications teams.</p>
+
+      <div class="feature-list reveal reveal-d3">
+        <div class="feature-item">
+          <span class="feature-num">01</span>
+          <span class="feature-text">Trending news feed with AI-extracted topic tags, scored and ranked in real time</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-num">02</span>
+          <span class="feature-text">Surface the right analyst or expert for any story before the window closes</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-num">03</span>
+          <span class="feature-text">Powered by Leefstream — signals drifting through the current, surfaced the moment they matter</span>
+        </div>
+      </div>
+
+      <div class="capture-wrap reveal">
+        <input class="capture-input" type="email" placeholder="your@email.com">
+        <button class="capture-btn">Notify me</button>
+      </div>
+    </div>
+
+    <div class="product-aside reveal reveal-d1">
+      <div class="stat-block">
+        <div class="stat-teal-line"></div>
+        <div class="stat-num"><span>6h</span></div>
+        <div class="stat-label">The average window before a media opportunity disappears. Sorsli surfaces it in minutes.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-teal-line"></div>
+        <div class="stat-num">0<span>$</span></div>
+        <div class="stat-label">API cost for the matching engine. Zero-API, server-side, proprietary keyword scoring.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="h-rule"></div>
+
+<!-- Narrativli -->
+<section class="product-section">
+  <div class="product-grid reverse">
+    <div class="product-main">
+      <div class="product-eyebrow reveal">Product 02</div>
+      <div class="product-name reveal reveal-d1">Narrativ<span class="li">li</span></div>
+      <p class="product-desc reveal reveal-d2">Narrative intelligence and influence tracking for analyst relations teams.</p>
+
+      <div class="feature-list reveal reveal-d3">
+        <div class="feature-item">
+          <span class="feature-num">01</span>
+          <span class="feature-text">Analyst influence radar — see who is winning the narrative in your category</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-num">02</span>
+          <span class="feature-text">Narrative share of voice against competitors and external analysts</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-num">03</span>
+          <span class="feature-text">Gap analysis, executive reporting, and competitive benchmarking at the boardroom level</span>
+        </div>
+      </div>
+
+      <span class="coming-tag reveal">
+        <span class="coming-dot"></span>
+        Coming later
+      </span>
+    </div>
+
+    <div class="product-aside reveal reveal-d1">
+      <div class="stat-block">
+        <div class="stat-teal-line"></div>
+        <div class="stat-num"><span>∞</span></div>
+        <div class="stat-label">The Leefstream pipeline accumulates from day one. Data that cannot be purchased or reconstructed.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-teal-line"></div>
+        <div class="stat-num">V<span>3</span></div>
+        <div class="stat-label">Built entirely on signal data accumulated through Sorsli. Every day of Sorsli is a day of Narrativli foundation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="h-rule"></div>
+
+<!-- Philosophy -->
+<section class="philosophy" id="philosophy">
+  <div>
+    <div class="philosophy-eyebrow reveal">Why the name</div>
+    <div class="philosophy-display reveal reveal-d1">
+      The word<br>no language<br><em>translates.</em>
+    </div>
+    <div class="philosophy-body reveal reveal-d2">
+      <strong><em>Hiraeth</em> is a Welsh word.</strong> The particular ache of longing for something lost, distant, or never quite real.<br><br>
+      Imagine it as a place. Quiet. A stream runs through it. Leaves drift along the surface. Some carry things you recognize. Some carry things you almost missed.<br><br>
+      We think information moves like that. A current, always flowing. Signals passing by. Some obvious. Some subtle. Some gone before you knew they were there.<br><br>
+      <strong>Because paying attention should be easier.</strong>
+    </div>
+  </div>
+
+  <div class="philosophy-visual reveal reveal-d1">
+    <svg class="stream-svg" viewBox="0 0 400 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="s1" d="M-20 120 C60 100, 120 150, 200 130 S310 110, 420 125" stroke="#4a7a3f" stroke-width="0.8" stroke-linecap="round"/>
+      <path class="s2" d="M-20 160 C50 145, 130 175, 200 160 S320 145, 420 162" stroke="#2d5225" stroke-width="0.6" stroke-linecap="round"/>
+      <path class="s3" d="M-20 200 C70 182, 140 218, 200 200 S300 185, 420 202" stroke="#00C2A0" stroke-width="0.5" stroke-linecap="round"/>
+      <path class="s4" d="M-20 240 C55 225, 125 255, 200 240 S315 225, 420 242" stroke="#4a7a3f" stroke-width="0.7" stroke-linecap="round"/>
+      <path class="s1" d="M-20 280 C65 265, 135 295, 200 280 S310 265, 420 280" stroke="#2d5225" stroke-width="0.5" stroke-linecap="round"/>
+      <path class="s2" d="M-20 320 C60 305, 120 338, 200 320 S308 306, 420 322" stroke="#00C2A0" stroke-width="0.4" stroke-linecap="round"/>
+
+      <circle cx="80" cy="130" r="3" fill="#4a7a3f" opacity="0.6">
+        <animate attributeName="cx" from="-20" to="420" dur="9s" repeatCount="indefinite" begin="0s"/>
+        <animate attributeName="opacity" values="0;0.6;0.6;0" dur="9s" repeatCount="indefinite" begin="0s"/>
+      </circle>
+      <circle cx="160" cy="200" r="2" fill="#00C2A0" opacity="0.8">
+        <animate attributeName="cx" from="-20" to="420" dur="11s" repeatCount="indefinite" begin="2s"/>
+        <animate attributeName="opacity" values="0;0.8;0.8;0" dur="11s" repeatCount="indefinite" begin="2s"/>
+      </circle>
+      <circle cx="240" cy="160" r="2.5" fill="#4a7a3f" opacity="0.5">
+        <animate attributeName="cx" from="-20" to="420" dur="8s" repeatCount="indefinite" begin="4s"/>
+        <animate attributeName="opacity" values="0;0.5;0.5;0" dur="8s" repeatCount="indefinite" begin="4s"/>
+      </circle>
+      <circle cx="320" cy="280" r="2" fill="#00C2A0" opacity="0.7">
+        <animate attributeName="cx" from="-20" to="420" dur="13s" repeatCount="indefinite" begin="1s"/>
+        <animate attributeName="opacity" values="0;0.7;0.7;0" dur="13s" repeatCount="indefinite" begin="1s"/>
+      </circle>
+      <circle cx="100" cy="320" r="3" fill="#2d5225" opacity="0.5">
+        <animate attributeName="cx" from="-20" to="420" dur="10s" repeatCount="indefinite" begin="6s"/>
+        <animate attributeName="opacity" values="0;0.5;0.5;0" dur="10s" repeatCount="indefinite" begin="6s"/>
+      </circle>
+
+      <text x="200" y="440" text-anchor="middle"
+        font-family="EB Garamond, serif" font-size="11" font-style="italic"
+        fill="#2d5225" opacity="0.5" letter-spacing="4">
+        signals drifting through the current
+      </text>
+    </svg>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-mark">Hiraeth House</span>
+  <span class="footer-meta">&copy; 2025 &nbsp;&middot;&nbsp; hiraethhouse.com</span>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
